@@ -463,6 +463,7 @@ class TrenzTel0025(Board):
 class ULX3S(Board):
     soc_kwargs = {
         "l2_size"                      : 2048, # Use Wishbone and L2 for memory accesses.
+        "sdcard_mux"                   : "fpga", # Give SD card to FPGA (hold ESP32 off the bus).
         "video_framebuffer_fifo_depth" : 8192,
     }
     def __init__(self):
@@ -472,8 +473,7 @@ class ULX3S(Board):
             "serial",
             # Storage
             "sdcard",
-            # Video,
-            "framebuffer",
+            # Video: disabled (nextpnr 0.7 rejects gpdi eth_p inout).
         })
 
 # ULX4M-LD-V2 support ------------------------------------------------------------------------------------
