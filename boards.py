@@ -468,7 +468,13 @@ class ULX3S(Board):
     }
     def __init__(self):
         from litex_boards.targets import radiona_ulx3s
-        Board.__init__(self, radiona_ulx3s.BaseSoC, soc_capabilities={
+        class ULX3SBaseSoC(radiona_ulx3s.BaseSoC):
+            # LiteDRAM DFI monitor: counts the DRAM commands (the BIOS reports them per image
+            # after a serial boot).
+            def add_sdram(self, *args, **kwargs):
+                kwargs["with_dfi_monitor"] = True
+                return radiona_ulx3s.BaseSoC.add_sdram(self, *args, **kwargs)
+        Board.__init__(self, ULX3SBaseSoC, soc_capabilities={
             # Communication
             "serial",
             # Storage
